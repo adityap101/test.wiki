@@ -303,7 +303,7 @@ _**General Notes:**_
     ```shell
     sudo cp -v out/s390x.release/obj.target/third_party/icu/lib*.a /usr/local/lib/
     sudo chmod -f 755 /usr/local/lib/libicu*.so
-    sudo chmod -f 644 /usr/local/lib/libv8*.a
+    sudo chmod -f 644 /usr/local/lib/libv8*.a /usr/local/lib/libicu*.a
     ```
     For V8 3.14 follow below Instructions
 
