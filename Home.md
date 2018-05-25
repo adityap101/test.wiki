@@ -94,6 +94,8 @@ ExecStart=/usr/bin/kubelet \
 --v=4
 Restart=on-failure
 RestartSec=5
+Environment="KUBELET_CGROUP_ARGS=--cgroup-driver=systemd"
+Environment="KUBELET_EXTRA_ARGS=--fail-swap-on=false"
 
 [Install]
 WantedBy=multi-user.target
@@ -229,3 +231,7 @@ To check deployment run - kubectl get deployments
 To delete services run - kubectl delete svc <service-name>
 To delete deployment run - kubectl delete deployment <deployment-name>
 ```
+
+## Refence:
+
+https://github.com/kubernetes/kubernetes/issues/53333
