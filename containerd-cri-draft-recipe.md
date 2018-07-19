@@ -10,7 +10,7 @@ _**General Notes:**_
 
 #### Step 1: Install the Dependencies
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04)
     
         sudo apt-get update
         sudo apt-get install -y libseccomp-dev btrfs-tools socat git tar make wget gcc pkg-config
