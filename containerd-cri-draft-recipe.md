@@ -13,7 +13,7 @@ _**General Notes:**_
 * Ubuntu (16.04)
     
         sudo apt-get update
-        sudo apt-get install libseccomp-dev btrfs-tools socat git vim tar make wget gcc pkg-config
+        sudo apt-get install libseccomp-dev btrfs-tools socat git make gcc pkg-config
 		
 * Go
   -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
