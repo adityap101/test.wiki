@@ -2,7 +2,8 @@
 
 The instructions provided below specify the steps to build containerd/cri version 1.0.4 on Linux on IBM Z for the following distributions:
 
-* Ubuntu (16.04)
+* Ubuntu (16.04, 18.04)
+* RHEL (7.3)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -10,7 +11,15 @@ _**General Notes:**_
 
 #### Step 1: Install the Dependencies
 
-* Ubuntu (16.04)
+* RHEL (7.3)
+    
+        sudo yum install libseccomp-devel btrfs-progs-devel socat git make gcc pkgconfig
+
+* SLES (12SP3)
+    
+        sudo zypper install libseccomp-devel btrfsprogs libbtrfs-devel socat git make gcc pkg-config
+
+* Ubuntu (16.04, 18.04)
     
         sudo apt-get update
         sudo apt-get install libseccomp-dev btrfs-tools socat git make gcc pkg-config
@@ -58,7 +67,7 @@ _**General Notes:**_
 
 * Run test cases
 ```
-$GOPATH/src/github.com/containerd/cri/
+cd $GOPATH/src/github.com/containerd/cri/
 make test
 make test-integration
 
