@@ -39,7 +39,7 @@ cd $GOPATH/src/github.com/containerd/cri
 git checkout v1.0.4
 ```
 
-* Make changes to `$GOPATH/src/github.com/containerd/cri/hack/install/utils.go` **(RHEL only)**
+* Make changes to `$GOPATH/src/github.com/containerd/cri/hack/install/utils.sh` **(RHEL only)**
 ```diff
 @@ -31,7 +31,7 @@ if ${NOSUDO}; then
  fi
