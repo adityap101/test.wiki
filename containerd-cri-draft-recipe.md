@@ -14,6 +14,7 @@ _**General Notes:**_
 * RHEL (7.4, 7.5)
 ```sh  
 sudo yum install libseccomp-devel btrfs-progs-devel socat git make gcc pkgconfig
+sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
 ```
 
 * Ubuntu (16.04, 18.04)
