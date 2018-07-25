@@ -2,8 +2,8 @@
 
 The instructions provided below specify the steps to build containerd/cri version 1.0.4 on Linux on IBM Z for the following distributions:
 
+* RHEL (7.4, 7.5)
 * Ubuntu (16.04, 18.04)
-* RHEL (7.3)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -11,46 +11,57 @@ _**General Notes:**_
 
 #### Step 1: Install the Dependencies
 
-* RHEL (7.3)
-    
-        sudo yum install libseccomp-devel btrfs-progs-devel socat git make gcc pkgconfig
-
-* SLES (12SP3)
-    
-        sudo zypper install libseccomp-devel btrfsprogs libbtrfs-devel socat git make gcc pkg-config
+* RHEL (7.4, 7.5)
+```sh  
+sudo yum install libseccomp-devel btrfs-progs-devel socat git make gcc pkgconfig
+```
 
 * Ubuntu (16.04, 18.04)
-    
-        sudo apt-get update
-        sudo apt-get install libseccomp-dev btrfs-tools socat git make gcc pkg-config
-		
+```sh  
+sudo apt-get update
+sudo apt-get install libseccomp-dev btrfs-tools socat git make gcc pkg-config
+```
+
 * Go
   -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
 
-
 #### Step 2: Build and install containerd/cri
 
- * Setup Environment variable to build the package
+* Setup Environment variable to build the package
+```sh
+export GOPATH=/<source_root>/
+```
 
-        export GOPATH=/<source_root>/
+* Download containerd/cri
+```sh
+git clone https://github.com/containerd/cri $GOPATH/src/github.com/containerd/cri
+cd $GOPATH/src/github.com/containerd/cri
+git checkout v1.0.4
+```
 
- * Download containerd/cri
+* Make changes to `$GOPATH/src/github.com/containerd/cri/hack/install/utils.go` **(RHEL only)**
+```diff
+@@ -31,7 +31,7 @@ if ${NOSUDO}; then
+ fi
 
-        git clone https://github.com/containerd/cri $GOPATH/src/github.com/containerd/cri
-        cd $GOPATH/src/github.com/containerd/cri
-        git checkout v1.0.4
+ # BUILDTAGS are bulid tags for runc and containerd.
+-BUILDTAGS=${BUILDTAGS:-seccomp apparmor}
++BUILDTAGS=${BUILDTAGS:-}
 
-* Build containerd/cri
+ # checkout_repo checks out specified repository
+ # and switch to specified  version.
+```
 
-        cd $GOPATH/src/github.com/containerd/cri
-        make install.deps
-        make
-        sudo make install
-		
+ * Build containerd/cri
+```sh
+cd $GOPATH/src/github.com/containerd/cri
+make install.deps
+make
+sudo make install
+```		
 
 #### Step 3: Testing (Optional)
 
-      
 * Make changes to `$GOPATH/src/github.com/containerd/cri/Makefile`
 
 ```diff
@@ -70,7 +81,6 @@ _**General Notes:**_
 cd $GOPATH/src/github.com/containerd/cri/
 make test
 make test-integration
-
 ```
 
 #### References: 
