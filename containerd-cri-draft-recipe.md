@@ -84,5 +84,9 @@ make test
 make test-integration
 ```
 
+_**NOTE** Below are the two Integration tests which are failing as images being used for this tests are not multi-arch supported_
+* TestVolumeCopyUp
+* TestVolumeOwnership
+
 #### References: 
 https://github.com/containerd/cri
