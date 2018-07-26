@@ -1,6 +1,6 @@
-# Building containerd/cri
+# Building cri
 
-The instructions provided below specify the steps to build containerd/cri version 1.0.4 on Linux on IBM Z for the following distributions:
+The DRAFT instructions provided below specify the steps to build cri(container runtime interface) version 1.0.4, a containerd plugin implementation of Kubernetes on Linux on IBM Z for the following distributions:
 
 * RHEL (7.3, 7.4, 7.5)
 * SLES 12 SP3
