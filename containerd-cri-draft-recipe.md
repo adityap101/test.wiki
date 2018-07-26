@@ -15,12 +15,12 @@ _**General Notes:**_
 * RHEL (7.3, 7.4, 7.5)
 ```sh  
 sudo yum install libseccomp-devel btrfs-progs-devel socat git make gcc pkgconfig glibc-static
-sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
+sudo ln -s /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
 ```
 * SLES 12 SP3
 ```sh  
 sudo zypper install libseccomp-devel btrfsprogs libbtrfs-devel socat git make gcc pkg-config glibc-devel-static
-sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
+sudo ln -s /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
 ```
 
 * Ubuntu (16.04, 18.04)
