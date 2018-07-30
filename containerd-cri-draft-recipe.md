@@ -87,12 +87,19 @@ sudo make install
 ```
 cd $GOPATH/src/github.com/containerd/cri/
 make test
-make test-integration
+make test-integration   # Integration Test suit
+make test-cri           # Validation Test suit
 ```
 
-_**NOTE** Below are the two Integration tests which are failing as images being used for this tests are not multi-arch supported_
-* TestVolumeCopyUp
-* TestVolumeOwnership
+  _**Note:**_  
+  _1. Below are the two Integration tests which are failing as images being used for this tests are not multi-arch supported:_  
+     `TestVolumeCopyUp`  
+     `TestVolumeOwnership` 
 
+  _2. There are 9 Validation tests which are failing as images being used for this tests are not multi-arch supported from below Modules:_  
+     `Image Manager`  
+     `Security Context`   
+     `Streaming`  
+	  
 #### References: 
 https://github.com/containerd/cri
