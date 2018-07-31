@@ -37,6 +37,7 @@ sudo apt-get install libseccomp-dev btrfs-tools socat git make gcc pkg-config
 * Setup Environment variable to build the package
 ```sh
 export GOPATH=/<source_root>/
+export PATH=$PATH:$GOPATH/bin
 ```
 
 * Download containerd/cri
