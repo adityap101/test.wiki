@@ -14,12 +14,12 @@ _**General Notes:**_
 
 * RHEL (7.3, 7.4, 7.5)
 ```sh  
-sudo yum install libseccomp-devel btrfs-progs-devel socat git make gcc pkgconfig glibc-static
+sudo yum install libseccomp-devel btrfs-progs-devel socat git make gcc pkgconfig glibc-static libtool
 sudo ln -s /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
 ```
 * SLES 12 SP3
 ```sh  
-sudo zypper install libseccomp-devel btrfsprogs libbtrfs-devel socat git make gcc pkg-config glibc-devel-static
+sudo zypper install libseccomp-devel btrfsprogs libbtrfs-devel socat git make gcc pkg-config glibc-devel-static libtool
 sudo ln -s /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
 ```
 
@@ -47,17 +47,15 @@ cd $GOPATH/src/github.com/containerd/cri
 git checkout v1.0.4
 ```
 
-* Make changes to `$GOPATH/src/github.com/containerd/cri/hack/install/utils.sh` **(RHEL and SLES)**
-```diff
-@@ -31,7 +31,7 @@ if ${NOSUDO}; then
- fi
-
- # BUILDTAGS are bulid tags for runc and containerd.
--BUILDTAGS=${BUILDTAGS:-seccomp apparmor}
-+BUILDTAGS=${BUILDTAGS:-}
-
- # checkout_repo checks out specified repository
- # and switch to specified  version.
+* Build libseccomp dependency **(RHEL and SLES)**
+```sh
+git clone https://github.com/seccomp/libseccomp.git $GOPATH/src/github.com/seccomp/libseccomp
+cd $GOPATH/src/github.com/seccomp/libseccomp
+git checkout v2.3.3
+./autogen.sh
+./configure
+make
+sudo make install
 ```
 
  * Build containerd/cri
