@@ -12,93 +12,95 @@ _**General Notes:**_
 
 #### Step 1: Install the Dependencies
 
-* RHEL (7.3, 7.4, 7.5)
-```sh  
-sudo yum install libseccomp-devel btrfs-progs-devel socat git make gcc pkgconfig glibc-static libtool
-sudo ln -s /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
-```
-* SLES 12 SP3
-```sh  
-sudo zypper install libseccomp-devel btrfsprogs libbtrfs-devel socat git make gcc pkg-config glibc-devel-static libtool
-sudo ln -s /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
-```
+   * RHEL (7.3, 7.4, 7.5)
+   ```sh  
+     sudo yum install libseccomp-devel btrfs-progs-devel socat git make gcc pkgconfig glibc-static libtool
+     sudo ln -s /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
+   ```
 
-* Ubuntu (16.04, 18.04)
-```sh  
-sudo apt-get update
-sudo apt-get install libseccomp-dev btrfs-tools socat git make gcc pkg-config
-```
+   * SLES 12 SP3
+   ```sh  
+     sudo zypper install libseccomp-devel btrfsprogs libbtrfs-devel socat git make gcc pkg-config glibc-devel-static libtool
+     sudo ln -s /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
+   ```
 
-* Go
-  -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
+   * Ubuntu (16.04, 18.04)
+   ```sh  
+     sudo apt-get update
+     sudo apt-get install libseccomp-dev btrfs-tools socat git make gcc pkg-config
+   ```
+
+   * Go
+     -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
 
 #### Step 2: Build and install containerd/cri
 
-* Setup Environment variable to build the package
-```sh
-export GOPATH=/<source_root>/
-export PATH=$PATH:$GOPATH/bin
-```
+   * Setup Environment variable to build the package
+   ```sh
+     export GOPATH=/<source_root>/
+     export PATH=$PATH:$GOPATH/bin
+     export PATH=$PATH:/usr/sbin/:/usr/local/sbin/ ## For SLES 12 SP3
+   ```
 
-* Download containerd/cri
-```sh
-git clone https://github.com/containerd/cri $GOPATH/src/github.com/containerd/cri
-cd $GOPATH/src/github.com/containerd/cri
-git checkout v1.0.4
-```
+   * Build libseccomp dependency **(RHEL and SLES)**
+   ```sh
+     git clone https://github.com/seccomp/libseccomp.git $GOPATH/src/github.com/seccomp/libseccomp
+     cd $GOPATH/src/github.com/seccomp/libseccomp
+     git checkout v2.3.3
+     ./autogen.sh
+     ./configure
+     make
+     sudo make install
+   ```
 
-* Build libseccomp dependency **(RHEL and SLES)**
-```sh
-git clone https://github.com/seccomp/libseccomp.git $GOPATH/src/github.com/seccomp/libseccomp
-cd $GOPATH/src/github.com/seccomp/libseccomp
-git checkout v2.3.3
-./autogen.sh
-./configure
-make
-sudo make install
-```
+   * Download containerd/cri
+   ```sh
+     git clone https://github.com/containerd/cri $GOPATH/src/github.com/containerd/cri
+     cd $GOPATH/src/github.com/containerd/cri
+     git checkout v1.0.4
+   ```
 
- * Build containerd/cri
-```sh
-cd $GOPATH/src/github.com/containerd/cri
-make install.deps
-make
-sudo make install
-```		
+   * Build containerd/cri
+   ```sh
+     cd $GOPATH/src/github.com/containerd/cri
+     make install.deps
+     make
+     sudo make install
+   ```		
 
 #### Step 3: Testing (Optional)
 
-* Make changes to `$GOPATH/src/github.com/containerd/cri/Makefile`
+   * Make changes to `$GOPATH/src/github.com/containerd/cri/Makefile`
 
-```diff
-@@ -106,7 +106,7 @@ $(BUILD_DIR)/containerd: $(SOURCES) $(PLUGIN_SOURCES)
-                $(PROJECT)/cmd/containerd
+     ```diff
+     @@ -106,7 +106,7 @@ $(BUILD_DIR)/containerd: $(SOURCES) $(PLUGIN_SOURCES)
+     				$(PROJECT)/cmd/containerd
 
- test:
--       $(GO) test -timeout=10m -race ./pkg/... \
-+       $(GO) test -timeout=10m ./pkg/... \
-                -tags '$(BUILD_TAGS)' \
-                -ldflags '$(GO_LDFLAGS)' \
-                -gcflags '$(GO_GCFLAGS)'
-```
+      test:
+     -       $(GO) test -timeout=10m -race ./pkg/... \
+     +       $(GO) test -timeout=10m ./pkg/... \
+     				-tags '$(BUILD_TAGS)' \
+     				-ldflags '$(GO_LDFLAGS)' \
+     				-gcflags '$(GO_GCFLAGS)'
+     ```
 
-* Run test cases
-```
-cd $GOPATH/src/github.com/containerd/cri/
-make test
-make test-integration   # Integration Test suit
-make test-cri           # Validation Test suit
-```
+   * Run test cases
+   ```sh
+     cd $GOPATH/src/github.com/containerd/cri/
+     make test
+     make test-integration   # Integration Test suit
+     make test-cri           # Validation Test suit
+   ```
 
-  _**Note:**_  
-  _1. Below are the two Integration tests which are failing as images being used for this tests are not multi-arch supported:_  
-     `TestVolumeCopyUp`  
-     `TestVolumeOwnership` 
+   _**Note:**_  
+   * _Below are the two Integration tests which are failing as images being used for this tests are not multi-arch supported:_  
+        `TestVolumeCopyUp`  
+        `TestVolumeOwnership` 
 
-  _2. There are 9 Validation tests which are failing as images being used for this tests are not multi-arch supported from below Modules:_  
-     `Image Manager`  
-     `Security Context`   
-     `Streaming`  
+   * _There are 9 Validation tests which are failing as images being used for this tests are not multi-arch supported from below Modules:_  
+        `Image Manager`  
+        `Security Context`   
+        `Streaming`  
 	  
 #### References: 
 https://github.com/containerd/cri
