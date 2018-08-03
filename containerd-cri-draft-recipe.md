@@ -66,7 +66,9 @@ _**General Notes:**_
      make install.deps
      make
      sudo make install
-   ```		
+   ```
+   _**Note:**_
+        _The message `make: go: Command not found` is observed during the build and it can be ignored._
 
 #### Step 3: Testing (Optional)
 
