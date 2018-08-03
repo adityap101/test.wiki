@@ -27,7 +27,7 @@ _**General Notes:**_
    * Ubuntu (16.04, 18.04)
    ```sh  
      sudo apt-get update
-     sudo apt-get install libseccomp-dev btrfs-tools socat git make gcc pkg-config
+     sudo apt-get install libseccomp-dev btrfs-tools socat git make gcc iptables pkg-config
    ```
 
    * Go
