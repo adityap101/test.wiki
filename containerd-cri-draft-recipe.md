@@ -58,6 +58,7 @@ _**General Notes:**_
      git clone https://github.com/containerd/cri $GOPATH/src/github.com/containerd/cri
      cd $GOPATH/src/github.com/containerd/cri
      git checkout v1.0.4
+     git cherry-pick bcd076b66e5d7741abbd75d2fb5fa9fd4c0a69c2
    ```
 
    * Build containerd/cri
