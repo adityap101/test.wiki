@@ -1,6 +1,6 @@
 # Building cri
 
-The DRAFT instructions provided below specify the steps to build cri(container runtime interface) version 1.0.4, a containerd plugin implementation of Kubernetes on Linux on IBM Z for the following distributions:
+The DRAFT instructions provided below specify the steps to build cri(container runtime interface) version 1.11.1, a containerd plugin implementation of Kubernetes on Linux on IBM Z for the following distributions:
 
 * RHEL (7.3, 7.4, 7.5)
 * SLES 12 SP3
@@ -57,7 +57,7 @@ _**General Notes:**_
    ```sh
      git clone https://github.com/containerd/cri $GOPATH/src/github.com/containerd/cri
      cd $GOPATH/src/github.com/containerd/cri
-     git checkout v1.0.4
+     git checkout v1.11.1
    ```
 
    * Make changes to `$GOPATH/src/github.com/containerd/cri/vendor/github.com/containerd/containerd/platforms/platforms.go`
@@ -112,8 +112,7 @@ _**General Notes:**_
         `TestVolumeCopyUp`  
         `TestVolumeOwnership` 
 
-   * _There are 9 Validation tests which are failing as images being used for this tests are not multi-arch supported from below Modules:_  
-        `Image Manager`  
+   * _There are 3 Validation tests which are failing as images being used for this tests are not multi-arch supported from below Modules:_    
         `Security Context`   
         `Streaming`  
 	  
