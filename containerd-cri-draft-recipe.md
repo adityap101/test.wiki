@@ -39,7 +39,7 @@ _**General Notes:**_
    ```sh
      export GOPATH=/<source_root>/
      export PATH=$PATH:$GOPATH/bin
-     export PATH=$PATH:/usr/sbin/:/usr/local/sbin/ ## For SLES 12 SP3
+     export PATH=$PATH:/usr/sbin/:/usr/local/sbin/:/sbin/ ## For SLES 12 SP3
    ```
 
    * Build libseccomp dependency **(RHEL and SLES)**
