@@ -1,6 +1,6 @@
 # Building cri
 
-The instructions provided below specify the steps to build cri(container runtime interface) version 1.0.5, a containerd plugin implementation of Kubernetes on Linux on IBM Z for the following distributions:
+The DRAFT instructions provided below specify the steps to build cri(container runtime interface) version 1.0.5, a containerd plugin implementation of Kubernetes on Linux on IBM Z for the following distributions:
 
 * RHEL (7.3, 7.4, 7.5)
 * SLES 12 SP3
@@ -99,9 +99,9 @@ _**General Notes:**_
      				-gcflags '$(GO_GCFLAGS)'
      ```
 	 
-   * rename file from `vendor/github.com/opencontainers/selinux/go-selinux/selinux.go` to `vendor/github.com/opencontainers/selinux/go-selinux/selinux_linux.go` **(RHEL only)**
+   * rename file from `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/selinux.go` to `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/selinux_linux.go` **(RHEL only)**
    
-   * create new file `vendor/github.com/opencontainers/selinux/go-selinux/selinux_stub.go` having below code **(RHEL only)**
+   * create new file `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/selinux_stub.go` with below code **(RHEL only)**
 	 ```bash 
 	 // +build !selinux
 	  package selinux
@@ -167,7 +167,7 @@ _**General Notes:**_
 	 that are executed by the current process thread, or an error.
 	 */
 	 func ExecLabel() (string, error) {
-	return "", nil
+	 return "", nil
 	 }
 	  /*
 	 CanonicalizeContext takes a context string and writes it to the kernel
@@ -261,15 +261,11 @@ _**General Notes:**_
 	 func DisableSecOpt() []string {
 	 	return []string{"disable"}
 	 }
-     ```
+	 ```
 	 
-   * Make changes to following following files which are required to run SELinux module validation test **(RHEL only)**
+   * Make changes to file '$GOPATH/src/github.com/containerd/cri/pkg/server/helpers.go' **(RHEL only)**
    
      ```diff
-	 diff --git a/pkg/server/helpers.go b/pkg/server/helpers.go
-     index b09f281..16bd1e1 100644
-     --- a/pkg/server/helpers.go
-     +++ b/pkg/server/helpers.go
      @@ -1,12 +1,9 @@
      /*
      Copyright 2017 The Kubernetes Authors.
@@ -330,11 +326,9 @@ _**General Notes:**_
       func isInCRIMounts(dst string, mounts []*runtime.Mount) bool {
       for _, m := range mounts {
      ```
+	
+   * Make changes to file '$GOPATH/src/github.com/containerd/cri/pkg/server/helpers_selinux_test.go' **(RHEL only)**
      ```diff
-     diff --git a/pkg/server/helpers_selinux_test.go b/pkg/server/helpers_selinux_test.go
-     index 235dcff..9d83613 100644
-     --- a/pkg/server/helpers_selinux_test.go
-     +++ b/pkg/server/helpers_selinux_test.go
      @@ -2,13 +2,10 @@
  
       /*
@@ -477,13 +471,11 @@ _**General Notes:**_
       })
       }
       }
-	 ```
-	 
+     ```
+	
+   * Make changes to file '$GOPATH/src/github.com/containerd/cri/vendor.conf' **(RHEL only)**
+	
 	 ```diff
-	 diff --git a/vendor.conf b/vendor.conf
-     index 437f2a3..494c012 100644
-     --- a/vendor.conf
-     +++ b/vendor.conf
      @@ -40,7 +40,7 @@ github.com/opencontainers/image-spec v1.0.1
       github.com/opencontainers/runc 69663f0bd4b60df09991c08812a60108003fa340
       github.com/opencontainers/runtime-spec v1.0.1
@@ -494,12 +486,10 @@ _**General Notes:**_
       github.com/pmezard/go-difflib v1.0.0
       github.com/prometheus/client_golang f4fb1b73fb099f396a7f0036bf86aa8def4ed823
 	 ```
+
+   * Make changes to file '$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/label/label_selinux.go' **(RHEL only)**
 	 
      ```diff
-	 diff --git a/vendor/github.com/opencontainers/selinux/go-selinux/label/label_selinux.go b/vendor/github.com/opencontainers/selinux/go-selinux/label/label_selinux.go
-     index 569dcf0..f0a055b 100644
-     --- a/vendor/github.com/opencontainers/selinux/go-selinux/label/label_selinux.go
-     +++ b/vendor/github.com/opencontainers/selinux/go-selinux/label/label_selinux.go
      @@ -49,8 +49,10 @@ func InitLabels(options []string) (string, string, error) {
       mcon[con[0]] = con[1]
       }
@@ -531,12 +521,10 @@ _**General Notes:**_
       return fmt.Errorf("SELinux relabeling of %s is not allowed", path)
       }
 	 ```
+
+   * Make changes to file '$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/xattrs.go' **(RHEL only)**	 
 	 
 	 ```diff
-	 diff --git a/vendor/github.com/opencontainers/selinux/go-selinux/xattrs.go b/vendor/github.com/opencontainers/selinux/go-selinux/xattrs.go
-     index 7f2ef85..67a9d8e 100644
-     --- a/vendor/github.com/opencontainers/selinux/go-selinux/xattrs.go
-     +++ b/vendor/github.com/opencontainers/selinux/go-selinux/xattrs.go
      @@ -1,4 +1,4 @@
      -// +build linux
      +// +build selinux,linux
