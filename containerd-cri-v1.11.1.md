@@ -1008,8 +1008,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
         `TestVolumeCopyUp`  
         `TestVolumeOwnership` 
 
-   * _There are 9 Validation tests which are failing as images being used for this tests are not multi-arch supported from below Modules:_  
-        `Image Manager`  
+   * _There are 3 Validation tests which are failing as images being used for this tests are not multi-arch supported from below Modules:_  
         `Security Context`   
         `Streaming`  
 	  
