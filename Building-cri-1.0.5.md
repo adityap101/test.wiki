@@ -1,6 +1,6 @@
 # Building cri
 
-The DRAFT instructions provided below specify the steps to build cri(container runtime interface) version 1.0.5, a containerd plugin implementation of Kubernetes on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build cri(container runtime interface) version 1.0.5, a containerd plugin implementation of Kubernetes on Linux on IBM Z for the following distributions:
 
 * RHEL (7.3, 7.4, 7.5)
 * SLES 12 SP3
@@ -10,7 +10,7 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it_
 
-#### Step 1: Install the Dependencies
+### Step 1: Install the Dependencies
 
    * RHEL (7.3, 7.4, 7.5)
    ```sh  
@@ -33,7 +33,7 @@ _**General Notes:**_
    * Go
      -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
 
-#### Step 2: Build and install containerd/cri
+### Step 2: Build and install cri
 
    * Setup Environment variable to build the package
    ```sh
@@ -72,7 +72,7 @@ _**General Notes:**_
                      m.Variant == normalized.Variant
       }
      ```
-	 
+   
    * Build containerd/cri
    ```sh
      cd $GOPATH/src/github.com/containerd/cri
@@ -83,7 +83,7 @@ _**General Notes:**_
    _**Note:**_
         _The message `make: go: Command not found` is observed during the build and it can be ignored._
 
-#### Step 3: Testing (Optional)
+### Step 3: Testing (Optional)
 
    * Make changes to `$GOPATH/src/github.com/containerd/cri/Makefile`
 
@@ -263,22 +263,9 @@ _**General Notes:**_
 	 }
 	 ```
 	 
-   * Make changes to file '$GOPATH/src/github.com/containerd/cri/pkg/server/helpers.go' **(RHEL only)**
+   * Make changes to file `$GOPATH/src/github.com/containerd/cri/pkg/server/helpers.go` **(RHEL only)**
    
      ```diff
-     @@ -1,12 +1,9 @@
-     /*
-     Copyright 2017 The Kubernetes Authors.
-     -
-     Licensed under the Apache License, Version 2.0 (the "License");
-     you may not use this file except in compliance with the License.
-      You may obtain a copy of the License at
-     -
-          http://www.apache.org/licenses/LICENSE-2.0
-     -
-      Unless required by applicable law or agreed to in writing, software
-      distributed under the License is distributed on an "AS IS" BASIS,
-      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
      @@ -21,6 +18,7 @@ import (
       "fmt"
       "path"
@@ -327,22 +314,8 @@ _**General Notes:**_
       for _, m := range mounts {
      ```
 	
-   * Make changes to file '$GOPATH/src/github.com/containerd/cri/pkg/server/helpers_selinux_test.go' **(RHEL only)**
+   * Make changes to file `$GOPATH/src/github.com/containerd/cri/pkg/server/helpers_selinux_test.go` **(RHEL only)**
      ```diff
-     @@ -2,13 +2,10 @@
- 
-      /*
-      Copyright 2017 The Kubernetes Authors.
-     -
-      Licensed under the Apache License, Version 2.0 (the "License");
-      you may not use this file except in compliance with the License.
-      You may obtain a copy of the License at
-     -
-          http://www.apache.org/licenses/LICENSE-2.0
-     -
-      Unless required by applicable law or agreed to in writing, software
-      distributed under the License is distributed on an "AS IS" BASIS,
-      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
      @@ -19,6 +16,7 @@ limitations under the License.
       package server
  
@@ -473,7 +446,7 @@ _**General Notes:**_
       }
      ```
 	
-   * Make changes to file '$GOPATH/src/github.com/containerd/cri/vendor.conf' **(RHEL only)**
+   * Make changes to file `$GOPATH/src/github.com/containerd/cri/vendor.conf` **(RHEL only)**
 	
 	 ```diff
      @@ -40,7 +40,7 @@ github.com/opencontainers/image-spec v1.0.1
@@ -487,7 +460,7 @@ _**General Notes:**_
       github.com/prometheus/client_golang f4fb1b73fb099f396a7f0036bf86aa8def4ed823
 	 ```
 
-   * Make changes to file '$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/label/label_selinux.go' **(RHEL only)**
+   * Make changes to file `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/label/label_selinux.go` **(RHEL only)**
 	 
      ```diff
      @@ -49,8 +49,10 @@ func InitLabels(options []string) (string, string, error) {
@@ -522,7 +495,7 @@ _**General Notes:**_
       }
 	 ```
 
-   * Make changes to file '$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/xattrs.go' **(RHEL only)**	 
+   * Make changes to file `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/xattrs.go` **(RHEL only)**	 
 	 
 	 ```diff
      @@ -1,4 +1,4 @@
@@ -531,7 +504,7 @@ _**General Notes:**_
  
       package selinux
 	 ```
-	 
+
    * Run test cases
    ```sh
      cd $GOPATH/src/github.com/containerd/cri/
@@ -545,7 +518,8 @@ _**General Notes:**_
         `TestVolumeCopyUp`  
         `TestVolumeOwnership` 
 
-   * _There are 3 Validation tests which are failing as images being used for this tests are not multi-arch supported from below Modules:_  
+   * _There are 9 Validation tests which are failing as images being used for this tests are not multi-arch supported from below Modules:_  
+        `Image Manager`  
         `Security Context`   
         `Streaming`  
 	  
