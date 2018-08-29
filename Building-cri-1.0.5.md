@@ -13,11 +13,11 @@ _**General Notes:**_
 ### Prerequisites:
 * Docker
   * RHEL (7.3, 7.4, 7.5)
-    * Instructions for installation of Docker for Rhel (7.3, 7.4, 7.5) can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
+    * Instructions for installation can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
   * SLES 12 SP3
-    * Instructions for installation of Docker for SLES 12 SP3 can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
+    * Instructions for installation can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
   * Ubuntu (16.04, 18.04)
-    * Instructions for installation of Docker for Ubuntu (16.04, 18.04) can be found [here](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-using-the-repository).
+    * Instructions for installation can be found [here](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-using-the-repository).
 
 _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix.
 
@@ -110,7 +110,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
      				-gcflags '$(GO_GCFLAGS)'
      ```
 	 
-   * Make changes to file `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/selinux.go` & rename it to `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/selinux_linux.go` **(RHEL only)**
+   * **(RHEL only)** Make changes to file `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/selinux.go` as per patch given below. After making changes, rename it to `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/selinux_linux.go` 
    
      ```diff
 	 @@ -1,13 +1,16 @@
@@ -589,9 +589,9 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
 	  func DisableSecOpt() []string {
 	  return []string{"disable"}
 	  }
-     ```	 
+     ```
    
-   * create new file `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/selinux_stub.go` with below code **(RHEL only)**
+   * **(RHEL only)** Create new file `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/selinux_stub.go` with below code.
 	 ```bash 
 	 // +build !selinux
 	  package selinux
@@ -753,7 +753,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
 	 }
 	 ```
 	 
-   * Make changes to file `$GOPATH/src/github.com/containerd/cri/pkg/server/helpers.go` **(RHEL only)**
+   * **(RHEL only)** Make changes to file `$GOPATH/src/github.com/containerd/cri/pkg/server/helpers.go` 
    
      ```diff
      @@ -21,6 +18,7 @@ import (
@@ -804,7 +804,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
       for _, m := range mounts {
      ```
 	
-   * Make changes to file `$GOPATH/src/github.com/containerd/cri/pkg/server/helpers_selinux_test.go` **(RHEL only)**
+   * **(RHEL only)** Make changes to file `$GOPATH/src/github.com/containerd/cri/pkg/server/helpers_selinux_test.go` 
      ```diff
      @@ -19,6 +16,7 @@ limitations under the License.
       package server
@@ -936,7 +936,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
       }
      ```
 	
-   * Make changes to file `$GOPATH/src/github.com/containerd/cri/vendor.conf` **(RHEL only)**
+   * **(RHEL only)** Make changes to file `$GOPATH/src/github.com/containerd/cri/vendor.conf` 
 	
 	 ```diff
      @@ -40,7 +40,7 @@ github.com/opencontainers/image-spec v1.0.1
@@ -950,7 +950,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
       github.com/prometheus/client_golang f4fb1b73fb099f396a7f0036bf86aa8def4ed823
 	 ```
 
-   * Make changes to file `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/label/label_selinux.go` **(RHEL only)**
+   * **(RHEL only)** Make changes to file `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/label/label_selinux.go` 
 	 
      ```diff
      @@ -49,8 +49,10 @@ func InitLabels(options []string) (string, string, error) {
@@ -985,7 +985,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
       }
 	 ```
 
-   * Make changes to file `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/xattrs.go` **(RHEL only)**	 
+   * **(RHEL only)** Make changes to file `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/xattrs.go` 	 
 	 
 	 ```diff
      @@ -1,4 +1,4 @@
@@ -1008,7 +1008,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
         `TestVolumeCopyUp`  
         `TestVolumeOwnership` 
 
-   * _There are 3 Validation tests which are failing as images being used for this tests are not multi-arch supported from below Modules:_   
+   * _There are 3 Validation tests from below mentioned modules are failing as images being used for this tests are not multi-arch supported :_  
         `Security Context`   
         `Streaming`  
 	  
