@@ -110,7 +110,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
      				-gcflags '$(GO_GCFLAGS)'
      ```
 	 
-   * Make changes to file `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/selinux.go` & rename it to `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/selinux_linux.go` **(RHEL only)**
+   * **(RHEL only)** Make changes to file `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/selinux.go` as per patch given below. After making changes, rename it to `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/selinux_linux.go` 
    
      ```diff
 	 @@ -1,13 +1,16 @@
@@ -591,7 +591,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
 	  }
      ```
    
-   * create new file `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/selinux_stub.go` with below code **(RHEL only)**
+   * **(RHEL only)** Create new file `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/selinux_stub.go` with below code.
 	 ```bash 
 	 // +build !selinux
 	  package selinux
@@ -753,7 +753,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
 	 }
 	 ```
 	 
-   * Make changes to file `$GOPATH/src/github.com/containerd/cri/pkg/server/helpers.go` **(RHEL only)**
+   * **(RHEL only)** Make changes to file `$GOPATH/src/github.com/containerd/cri/pkg/server/helpers.go` 
    
      ```diff
      @@ -21,6 +18,7 @@ import (
@@ -804,7 +804,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
       for _, m := range mounts {
      ```
 	
-   * Make changes to file `$GOPATH/src/github.com/containerd/cri/pkg/server/helpers_selinux_test.go` **(RHEL only)**
+   * **(RHEL only)** Make changes to file `$GOPATH/src/github.com/containerd/cri/pkg/server/helpers_selinux_test.go` 
      ```diff
      @@ -19,6 +16,7 @@ limitations under the License.
       package server
@@ -936,7 +936,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
       }
      ```
 	
-   * Make changes to file `$GOPATH/src/github.com/containerd/cri/vendor.conf` **(RHEL only)**
+   * **(RHEL only)** Make changes to file `$GOPATH/src/github.com/containerd/cri/vendor.conf` 
 	
 	 ```diff
      @@ -40,7 +40,7 @@ github.com/opencontainers/image-spec v1.0.1
@@ -950,7 +950,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
       github.com/prometheus/client_golang f4fb1b73fb099f396a7f0036bf86aa8def4ed823
 	 ```
 
-   * Make changes to file `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/label/label_selinux.go` **(RHEL only)**
+   * **(RHEL only)** Make changes to file `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/label/label_selinux.go` 
 	 
      ```diff
      @@ -49,8 +49,10 @@ func InitLabels(options []string) (string, string, error) {
@@ -985,7 +985,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
       }
 	 ```
 
-   * Make changes to file `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/xattrs.go` **(RHEL only)**	 
+   * **(RHEL only)** Make changes to file `$GOPATH/src/github.com/containerd/cri/vendor/github.com/opencontainers/selinux/go-selinux/xattrs.go` 	 
 	 
 	 ```diff
      @@ -1,4 +1,4 @@
@@ -1008,7 +1008,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
         `TestVolumeCopyUp`  
         `TestVolumeOwnership` 
 
-   * _There are 3 Validation tests which are failing as images being used for this tests are not multi-arch supported from below Modules:_  
+   * _There are 3 Validation tests from below mentioned modules are failing as images being used for this tests are not multi-arch supported :_  
         `Security Context`   
         `Streaming`  
 	  
