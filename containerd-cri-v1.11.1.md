@@ -127,7 +127,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
         `Security Context`   
         `Streaming`  
 
-   * _There is one test from below module is failing in v1.11.1 however it is passing on master for **RHEL only**:_  
+   * _**RHEL only**There is one test from below module is failing in v1.11.1 however it is passing on master:_  
         `SELinux`
 	  
 ### Step 4: Verification with Kubernetes (Optional)
