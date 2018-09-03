@@ -153,6 +153,9 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
    ```sh
      sudo kubeadm init --skip-preflight-checks
    ```
+
+   _**Note:**_
+   * _At the time of creation of these build instructions cri was verified using Kubeadm v1.11.2._
 	 
 #### References: 
 https://github.com/containerd/cri
