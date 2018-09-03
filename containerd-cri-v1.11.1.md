@@ -151,7 +151,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
 	   
    * Bring up the cluster using below command:
    ```sh
-     sudo kubeadm init --skip-preflight-checks
+     sudo kubeadm init --ignore-preflight-errors=all
    ```
 
    _**Note:**_
