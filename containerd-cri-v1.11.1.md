@@ -13,11 +13,11 @@ _**General Notes:**_
 ### Prerequisites:
 * Docker
   * RHEL (7.3, 7.4, 7.5)
-    * Instructions for installation of Docker for Rhel (7.3, 7.4, 7.5) can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
+    * Instructions for installation can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
   * SLES 12 SP3
-    * Instructions for installation of Docker for SLES 12 SP3 can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
+    * Instructions for installation can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
   * Ubuntu (16.04, 18.04)
-    * Instructions for installation of Docker for Ubuntu (16.04, 18.04) can be found [here](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-using-the-repository).
+    * Instructions for installation can be found [here](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-using-the-repository).
 
 _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix.
 
@@ -130,5 +130,29 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
    * _There is one test from below module is failing in v1.11.1 however it is passing on master for **RHEL only**:_  
         `SELinux`
 	  
+### Step 3: Verification with Kubernetes (Optional)
+   * Start the version of containerd with cri plugin that you built and installed above as root in a first terminal:
+   ```sh
+     sudo containerd
+   ```
+   
+   * Add below line in `/etc/default/kubelet` :
+   ```sh
+     KUBELET_EXTRA_ARGS="--container-runtime=remote --runtime-request-timeout=15m --container-runtime-endpoint=unix:///run/containerd/containerd.sock"
+   ```
+   
+   * Install Kubeadm, Kubelet and Kubectl of version 1.11.2
+	 * RHEL (7.3, 7.4, 7.5)
+       * Instructions for installation can be found [here](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.11.md#server-binaries).
+     * SLES 12 SP3
+       * Instructions for installation of Docker for SLES 12 SP3 can be found [here](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.11.md#server-binaries).
+     * Ubuntu (16.04, 18.04)
+       * Instructions for installation of Docker for Ubuntu (16.04, 18.04) can be found [here](https://kubernetes.io/docs/setup/independent/install-kubeadm/#installing-kubeadm-kubelet-and-kubectl).
+	   
+   * Bring up the cluster using below command:
+   ```sh
+     sudo kubeadm init --skip-preflight-checks
+   ```
+	 
 #### References: 
 https://github.com/containerd/cri
