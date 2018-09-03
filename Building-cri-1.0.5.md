@@ -118,7 +118,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
      make test-cri           # Validation Test suit
    ```
 
-   _**Note:**_  
+   _**Notes:**_  
    * _Below are the two Integration tests which are failing as images being used for this tests are not multi-arch supported:_  
         `TestVolumeCopyUp`  
         `TestVolumeOwnership` 
