@@ -130,7 +130,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
    * _There is one test from below module is failing in v1.11.1 however it is passing on master for **RHEL only**:_  
         `SELinux`
 	  
-### Step 3: Verification with Kubernetes (Optional)
+### Step 4: Verification with Kubernetes (Optional)
    * Start the version of containerd with cri plugin that you built and installed above as root in a first terminal:
    ```sh
      sudo containerd
