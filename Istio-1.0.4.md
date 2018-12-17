@@ -1,6 +1,6 @@
  # Building Istio
 
-The DRAFT instructions provided below specify the steps to build [Istio](https://github.com/istio/istio) version 1.0.2 on Linux on IBM Z for following distributions:
+The DRAFT instructions provided below specify the steps to build [Istio](https://github.com/istio/istio) version 1.0.4 on Linux on IBM Z for following distributions:
 
 * RHEL (7.4, 7.5, 7.6)  
 * SLES (12 SP3, 15)
