@@ -72,7 +72,7 @@ mkdir -p /etc/cni/net.d
 
 * Use the kubelet binary from the installed kubernetes.
 ```bash
-ln -s /<kubernetes_install_dir>/server/bin/kubelet /usr/bin/kubelet
+ln -s $GOPATH/kubernetes/server/bin/kubelet /usr/bin/kubelet
 ```
 create `/etc/systemd/system/kubelet.service`
 ```service
