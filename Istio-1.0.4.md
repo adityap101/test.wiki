@@ -207,7 +207,8 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
     *   mixer/test/client/istio_authn_peer_jwt_bound_peer  
 
 * Below Test Cases fails on x86 too:
-    *   pilot/pkg/serviceregistry/kube   
+    *   pilot/pkg/serviceregistry/kube  
+    *   mixer/pkg/config/store 
 
 ## Step 4: Istio Integration 
       
