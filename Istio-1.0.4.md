@@ -64,7 +64,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
   mkdir -p $GOPATH/src/istio.io && cd $GOPATH/src/istio.io
   git clone https://github.com/istio/istio.git
   cd istio
-  git checkout 1.0.2
+  git checkout 1.0.4
   ```
 
 #### 2.2)  Edit `$GOPATH/src/istio.io/istio/bin/init.sh` file to refer to local Envoy binaries:
