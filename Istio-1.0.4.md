@@ -12,31 +12,30 @@ The DRAFT instructions provided below specify the steps to build [Istio](https:/
 
 ### Prerequisites:
 * Istio Proxy  -- Instructions for building Istio Proxy provided [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-Proxy)
-* Helm -- Instructions for building Helm can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Helm)
 
 ## Step 1: Install the dependencies  
 
 * RHEL (7.4, 7.5, 7.6)
   ```bash
-  sudo yum install -y wget tar make zip unzip git vim gcc gcc-c++ binutils-devel bzip2 which java-1.8.0-openjdk java-1.8.0-openjdk-devel automake autoconf libtool zlib pkgconfig zlib-devel curl bison libcurl-devel
+  sudo yum install -y wget tar make zip unzip git vim gcc gcc-c++ binutils-devel bzip2 which java-1.8.0-openjdk java-1.8.0-openjdk-devel automake autoconf libtool zlib pkgconfig zlib-devel curl bison libcurl-devel mercurial
   ```
 
 * SLES (12 SP3, 15)
   ```bash  
-   zypper install -y wget tar make zip unzip git vim gcc gcc-c++ binutils-devel bzip2 glibc-devel makeinfo zlib-devel curl which java-1_8_0-openjdk-devel automake autoconf libtool zlib pkg-config libcurl-devel   
+   zypper install -y wget tar make zip unzip git vim gcc gcc-c++ binutils-devel bzip2 glibc-devel makeinfo zlib-devel curl which java-1_8_0-openjdk-devel automake autoconf libtool zlib pkg-config libcurl-devel mercurial
    ```
 
 * Ubuntu 16.04  
   ```bash
    apt-get update  
-   apt-get install -y pkg-config zip gcc g++ tar zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl openjdk-8-jdk libcurl3-dev bzip2  
+   apt-get install -y pkg-config zip gcc g++ tar zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl openjdk-8-jdk libcurl3-dev bzip2 mercurial 
   
   ```	
   
 * Ubuntu 18.04
   ```bash
    apt-get update  
-   apt-get install -y pkg-config zip gcc g++ zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl openjdk-8-jdk libcurl3-dev bzip2  
+   apt-get install -y pkg-config zip gcc g++ zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl openjdk-8-jdk libcurl3-dev bzip2 mercurial 
   ```
   
 * Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.4, 7.5) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
@@ -46,7 +45,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
  
 * Install Go - v1.10.2 
  
-    ```  
+    ```bash
     cd /<source_root>/
     wget https://storage.googleapis.com/golang/go1.10.2.linux-s390x.tar.gz
     tar -xzf go1.10.2.linux-s390x.tar.gz
@@ -55,12 +54,26 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
     go version
     ``` 
 
+* Install Helm - v2.9.1
+ 
+    ```bash
+    export GOPATH=/<source_root>/
+    cd $GOPATH
+    wget https://github.com/Masterminds/glide/releases/download/v0.13.0/glide-v0.13.0-linux-s390x.tar.gz
+    tar -xzf glide-v0.13.0-linux-s390x.tar.gz
+    export PATH=$GOPATH/linux-s390x:$PATH
+    git clone https://github.com/kubernetes/helm.git $GOPATH/src/k8s.io/helm
+    cd $GOPATH/src/k8s.io/helm
+    git checkout v2.9.1
+    make bootstrap build
+    ``` 
+
 ## Step 2: Download, configure and build Istio
 
 #### 2.1)  Download Istio
   ```bash
   cd /<source_root>/
-  export GOPATH=`pwd` && export PATH=$PATH:$GOPATH/bin
+  export PATH=$PATH:$GOPATH/bin
   mkdir -p $GOPATH/src/istio.io && cd $GOPATH/src/istio.io
   git clone https://github.com/istio/istio.git
   cd istio
