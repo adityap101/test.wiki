@@ -1,6 +1,6 @@
 # Kubernetes-Cluster
 
-The instructions provided below specify the steps to build Kubernetes version v1.9.3 on Linux on IBM Z for the following distributions _**only for our reference**_:
+The instructions provided below specify the steps to build Kubernetes version v1.11.5 on Linux on IBM Z for the following distributions _**only for our reference**_:
 * RHEL 7.3
 * SLES 12 SP2
 * Ubuntu 16.04
@@ -84,7 +84,6 @@ Documentation=https://github.com/kubernetes/kubernetes
 ExecStartPre=/bin/mkdir -p /etc/kubernetes/manifests
 ExecStart=/usr/bin/kubelet \
 --kubeconfig=/etc/kubernetes/kubelet.conf \
---require-kubeconfig=true \
 --root-dir=/scratch/ecos0031/snehal \
 --pod-manifest-path=/etc/kubernetes/manifests \
 --allow-privileged=true \
@@ -94,8 +93,6 @@ ExecStart=/usr/bin/kubelet \
 --v=4
 Restart=on-failure
 RestartSec=5
-Environment="KUBELET_CGROUP_ARGS=--cgroup-driver=systemd"
-Environment="KUBELET_EXTRA_ARGS=--fail-swap-on=false"
 
 [Install]
 WantedBy=multi-user.target
@@ -223,6 +220,11 @@ kubectl apply -f kube-flannel.yml
 ```
 
 you can confirm that it is working by checking that the kube-dns pod is Running in the output of `kubectl get pods --all-namespaces`
+
+Untaint cluster:
+```bash
+kubectl taint nodes --all node-role.kubernetes.io/master-
+```
 
 Some basic commands:
 ```
