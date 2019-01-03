@@ -278,18 +278,19 @@ _**Note:** Perform below steps as `root` user_
   * You should get output in following form
   
   ```bash
-	NAME                                        READY     STATUS      RESTARTS   AGE
-	istio-citadel-7ddb54dfbc-q7bhx              1/1       Running     0          3d
-	istio-cleanup-secrets-qk5mq                 0/1       Completed   0          3d
-	istio-egressgateway-76f784dd5c-frlzw        1/1       Running     0          3d
-	istio-galley-55566b4f94-r8vsd               1/1       Running     0          3d
-	istio-ingressgateway-7869d4b548-bl5s4       1/1       Running     0          3d
-	istio-pilot-df54f4986-9674s                 2/2       Running     0          3d
-	istio-policy-6779c65444-gmc5j               2/2       Running     0          3d
-	istio-sidecar-injector-9469b45f7-2548c      1/1       Running     0          3d
-	istio-statsd-prom-bridge-55965ff9c8-qbfgk   1/1       Running     0          3d
-	istio-telemetry-5df95c6d57-fwnhm            2/2       Running     0          3d
-	prometheus-7456f56c96-5rqdk                 1/1       Running     0          3d
+	    NAME                                      READY     STATUS      RESTARTS   AGE
+       istio-citadel-69fd69b56c-dl24f            1/1       Running     0          2d
+       istio-cleanup-secrets-vfcmz               0/1       Completed   0          2d
+       istio-egressgateway-678bb7c9cd-2xrtg      1/1       Running     0          2d
+       istio-galley-86c66dbc88-8qqdt             1/1       Running     0          2d
+       istio-ingressgateway-b79f794c9-d9c8f      1/1       Running     0          2d
+       istio-pilot-6b4f648fbf-sppdf              2/2       Running     0          2d
+       istio-policy-77984b446c-2pl4s             2/2       Running     0          2d
+       istio-security-post-install-k4bv2         0/1       Completed   0          2d
+       istio-sidecar-injector-85f8cd9cbd-q5nbk   1/1       Running     0          2d
+       istio-telemetry-857f6ffb78-92cgf          2/2       Running     0          2d
+       prometheus-76db5fddd5-nkj6c               1/1       Running     0          2d
+
   ```    
 
   ### 3. Usage samples
