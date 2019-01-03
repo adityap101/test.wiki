@@ -151,7 +151,9 @@ _**General Notes:**_
     git clone git://github.com/ninja-build/ninja.git && cd ninja
     git checkout v1.8.2
     ./configure.py --bootstrap
-    export PATH=$PATH:/<source_root>/ninja/
+    sudo ln -sf /<source_root>/ninja/ninja /usr/local/bin/ninja     # for RHEL only
+    export PATH=/usr/local/bin:$PATH                                # for RHEL only
+    sudo ln -sf /<source_root>/ninja/ninja /usr/bin/ninja           # for SLES 12 SP3 only
     ninja --version       
    ```
   
