@@ -56,9 +56,9 @@ The flannel CNI plugin can be found in the CNI plugins [reposistory](https://git
 
 Use the following steps to build cni
 ```bash
-git clone https://github.com/containernetworking/cni
-cd cni 
-git checkout v0.6.0
+git clone https://github.com/containernetworking/plugins.git
+cd plugins
+git checkout v0.7.4
 ./build.sh
 ```
 
