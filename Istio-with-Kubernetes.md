@@ -152,7 +152,7 @@ export PATH=$PATH:$GOPATH/bin
 		 && tar -C /usr/local -xf node-v8.11.3-linux-s390x.tar.xz \
 		 && export PATH=$PATH:/usr/local/node-v8.11.3-linux-s390x/bin \
 		 && cd / && git clone https://github.com/grafana/grafana.git $GOPATH/src/github.com/grafana/grafana \
-		 && cd $GOPATH/src/github.com/grafana/grafana && git checkout v5.3.2 \
+		 && cd $GOPATH/src/github.com/grafana/grafana && git checkout v5.2.3 \
 		 && make deps-go \
 		 && make build-go \
 		 && cd / && wget https://github.com/yarnpkg/yarn/releases/download/v1.3.2/yarn-v1.3.2.tar.gz \
@@ -180,7 +180,7 @@ export PATH=$PATH:$GOPATH/bin
 		ENTRYPOINT grafana-server start
 	```
 	  Build docker image:
-	 `docker build -t grafana/grafana:5.3.2 -f Dockerfile.grafana .`
+	 `docker build -t grafana/grafana:5.2.3 -f Dockerfile.grafana .`
 	 
 #### 1.5) Build Hyperkube image 
   ```shell
@@ -247,8 +247,8 @@ Dockerfiles to Modify:
 * istio/proxy_debug
 * istio/pilot
 * istionightly/base_debug:latest                                  
-* grafana/grafana:5.3.2                                   
-* prom/prometheus:latest                                  
+* grafana/grafana:5.2.3                                
+* prom/prometheus:latest                        
 * prom/prometheus:v2.3.1                                                                  
 * statsd-exporter:HEAD                                    
 * prom/statsd-exporter:latest                                  
