@@ -188,33 +188,11 @@ export PATH=$PATH:$GOPATH/bin
   docker tag k8s.gcr.io/hyperkube-s390x:v1.10.5 quay.io/coreos/hyperkube:v1.7.6_coreos.0
   ```
   
-#### 1.6) Modify Dockerfiles to use s390x base image:
-  ```bash
-  cd $GOPATH/src/istio.io/istio
+#### 1.6) Build ubuntu:xenial image 
+  ```shell
+  docker pull s390x/ubuntu:16.04
+  docker tag s390x/ubuntu:16.04 ubuntu:xenial
   ```
-  
-Dockerfiles to Modify:
-  ```bash
-     addons/servicegraph/docker/Dockerfile.servicegraph_debug
-     docker/Dockerfile.xenial_debug
-     mixer/docker/Dockerfile.mixer_debug
-     pilot/docker/Dockerfile.proxy_init
-     security/docker/Dockerfile.node-agent-test
-     security/docker/Dockerfile.citadel-test
-  ```
-
-  * On Ubuntu 16.04
-  ```diff
-  -FROM ubuntu:xenial
-  +FROM s390x/ubuntu:16.04
-  ```
- 
-  * On RHEL, SLES and Ubuntu 18.04
-  ```diff
-  -FROM ubuntu:xenial
-  +FROM s390x/ubuntu:18.04
-  ```
-
  
 #### 1.7) Build istionightly/base_debug image
  
