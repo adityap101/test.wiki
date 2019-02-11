@@ -1,6 +1,6 @@
  # Building Istio
 
-The DRAFT instructions provided below specify the steps to build [Istio](https://github.com/istio/istio) version 1.0.4 on Linux on IBM Z for following distributions:
+The DRAFT instructions provided below specify the steps to build [Istio](https://github.com/istio/istio) version 1.0.5 on Linux on IBM Z for following distributions:
 
 * RHEL (7.4, 7.5, 7.6)  
 * SLES (12 SP3, 15)
@@ -37,12 +37,12 @@ The DRAFT instructions provided below specify the steps to build [Istio](https:/
 _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix.
  
  
-* Install Go - v1.10.2 
+* Install Go - v1.10.5
  
     ```bash
     cd /<source_root>/
-    wget https://storage.googleapis.com/golang/go1.10.2.linux-s390x.tar.gz
-    tar -xzf go1.10.2.linux-s390x.tar.gz
+    wget https://storage.googleapis.com/golang/go1.10.5.linux-s390x.tar.gz
+    tar -xzf go1.10.5.linux-s390x.tar.gz
     export PATH=/<source_root>/go/bin:$PATH
     export GOROOT=/<source_root>/go
     go version
@@ -71,7 +71,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
   mkdir -p $GOPATH/src/istio.io && cd $GOPATH/src/istio.io
   git clone https://github.com/istio/istio.git
   cd istio
-  git checkout 1.0.4
+  git checkout 1.0.5
   ```
 
 #### 2.2)  Edit `$GOPATH/src/istio.io/istio/bin/init.sh` file to refer to local Envoy binaries:
@@ -195,7 +195,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
 
 #### 3.1) Prerequisites  
 
-  * You must have Kubernetes 1.9 or newer cluster with RBAC (Role-Based Access Control) enabled. You should also have a local configured copy of kubectl. Download Kubernetes server binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.9.md#server-binaries). At the time of creation of these build instructions Istio was verified using kubeadm v1.11.5.
+  * You must have Kubernetes 1.9 or newer cluster with RBAC (Role-Based Access Control) enabled. You should also have a local configured copy of kubectl. Download Kubernetes server binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.9.md#server-binaries). At the time of creation of these build instructions Istio was verified using kubeadm v1.11.6.
   * Start kubernetes cluster using `kubeadm init --pod-network-cidr=10.244.0.0/16`
 
 #### 3.2) Run the test cases
@@ -208,7 +208,6 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
  _**Note:**_ 
 
 * Below Test Cases are currently failing: 
-    *   mixer/test/spybackend
     *   mixer/test/client/istio_authn_origin_jwt_bound_origin  
     *   mixer/test/client/istio_authn_origin_jwt_bound_peer  
     *   mixer/test/client/istio_authn_peer_jwt_bound_peer  
@@ -216,6 +215,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
 * Below Test Cases fails on x86 too:
     *   pilot/pkg/serviceregistry/kube  
     *   mixer/pkg/config/store 
+    *   security/pkg/probe
 
 ## Step 4: Istio Integration 
       
