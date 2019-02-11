@@ -1,6 +1,6 @@
 # Building Istio Proxy
 
-The DRAFT instructions provided below specify the steps to build [Istio Proxy](https://github.com/istio/proxy) version 1.0.4 on Linux on IBM Z for following distributions:
+The DRAFT instructions provided below specify the steps to build [Istio Proxy](https://github.com/istio/proxy) version 1.0.5 on Linux on IBM Z for following distributions:
 
 * RHEL (7.4, 7.5, 7.6)    
 * SLES (12 SP3, 15)
@@ -67,29 +67,8 @@ _**General Notes:**_
 * Ubuntu 16.04  
 	```
 	sudo apt-get update
-	sudo apt-get install -y git tar openjdk-8-jdk pkg-config zip g++ zlib1g-dev unzip python libtool automake cmake curl wget build-essential realpath ninja-build clang-format-5.0  
+	sudo apt-get install -y git tar openjdk-8-jdk pkg-config zip g++ zlib1g-dev unzip python libtool automake cmake curl wget build-essential realpath ninja-build clang-format-5.0 gcc g++
 	```  
-	
-    * Build GCC 6.3.0:  
-      ```bash
-      cd /<source_root>/
-      wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-6.3.0/gcc-6.3.0.tar.gz  
-      tar -xvzf gcc-6.3.0.tar.gz  
-      cd gcc-6.3.0/  
-      ./contrib/download_prerequisites  
-      cd /<source_root>/  
-      mkdir gcc_build  
-      cd gcc_build/  
-      ../gcc-6.3.0/configure --prefix="/opt/gcc" --enable-shared --with-system-zlib --enable-threads=posix --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function --enable-languages="c,c++" --disable-bootstrap --disable-multilib  
-      make  
-      sudo make install  
-      export PATH=/opt/gcc/bin:$PATH  
-      sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
-      export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include  
-      export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include
-      sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.22 /usr/lib/s390x-linux-gnu/libstdc++.so.6
-      export LD_LIBRARY_PATH='/opt/gcc/$LIB'
-      ```	
 	
 * Ubuntu 18.04  
 	```
@@ -101,12 +80,12 @@ _**General Notes:**_
 	sudo ln -sf /usr/bin/gcc /usr/bin/cc		
 	```
 		
-* Install Go - v1.10.2 
+* Install Go - v1.10.5
   
     ```  
     cd /<source_root>/
-    wget https://storage.googleapis.com/golang/go1.10.2.linux-s390x.tar.gz
-    tar -xzf go1.10.2.linux-s390x.tar.gz
+    wget https://storage.googleapis.com/golang/go1.10.5.linux-s390x.tar.gz
+    tar -xzf go1.10.5.linux-s390x.tar.gz
     export PATH=/<source_root>/go/bin:$PATH
     export GOROOT=/<source_root>/go
     go version
@@ -285,12 +264,12 @@ _**General Notes:**_
    ```	    
 	
 ## Step 3: Building Istio-proxy	
-#### 3.1) Download source code of Istio Proxy version 1.0.4 
+#### 3.1) Download source code of Istio Proxy version 1.0.5
 
    ```bash
     cd /<source_root>/
     git clone https://github.com/istio/proxy.git
-    cd proxy && git checkout 1.0.4
+    cd proxy && git checkout 1.0.5
    ```
 
 * Edit file `/<source_root>/proxy/WORKSPACE`:
