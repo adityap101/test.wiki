@@ -453,6 +453,69 @@ Proxy binaries should be built in both `debug` and `release` mode. Once the buil
            CC=clang-5.0 CXX=clang++-5.0 bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) --config=clang-asan //...
    ```
 
+* Edit file `/<source_root>/proxy/src/istio/mixerclient/referenced.cc` to fix test //src/istio/mixerclient:referenced_test  
+   ```diff
+   @@ -220,28 +220,53 @@ void Referenced::CalculateSignature(const Attributes &attributes,
+            hasher.Update(value.bytes_value());
+           break;
+          case Attributes_AttributeValue::kInt64Value: {
+   +       #if __BYTE_ORDER == __LITTLE_ENDIAN
+            auto data = value.int64_value();
+   -        hasher.Update(&data, sizeof(data));
+   +       #elif __BYTE_ORDER == __BIG_ENDIAN
+   +        auto data = le64toh(value.int64_value());
+   +       #endif
+   +       hasher.Update(&data, sizeof(data));
+          } break;
+          case Attributes_AttributeValue::kDoubleValue: {
+   +       #if __BYTE_ORDER == __LITTLE_ENDIAN
+            auto data = value.double_value();
+            hasher.Update(&data, sizeof(data));
+   +       #elif __BYTE_ORDER == __BIG_ENDIAN
+   +        auto data = value.double_value();
+   +        char val[sizeof(data)];
+   +        memcpy(val, &data, sizeof(data));
+   +        double result;
+   +        char *dest = (char *)&result;
+   +        for(int i=0; i<(int)sizeof(double); i++)
+   +        {
+   +                dest[i] = val[sizeof(double)-i-1];
+   +        }
+   +        hasher.Update(&result, sizeof(result));
+   +       #endif
+          } break;
+          case Attributes_AttributeValue::kBoolValue: {
+            auto data = value.bool_value();
+           hasher.Update(&data, sizeof(data));
+          } break;
+         case Attributes_AttributeValue::kTimestampValue: {
+   +        #if __BYTE_ORDER == __LITTLE_ENDIAN
+            auto seconds = value.timestamp_value().seconds();
+   -        auto nanos = value.timestamp_value().nanos();
+   -        hasher.Update(&seconds, sizeof(seconds));
+   +       #elif __BYTE_ORDER == __BIG_ENDIAN
+   +        auto seconds = le64toh(value.timestamp_value().seconds());
+   +       #endif
+   +       auto nanos = value.timestamp_value().nanos();
+   +       hasher.Update(&seconds, sizeof(seconds));
+            hasher.Update(kDelimiter, kDelimiterLength);
+            hasher.Update(&nanos, sizeof(nanos));
+         } break;
+          case Attributes_AttributeValue::kDurationValue: {
+   +        #if __BYTE_ORDER == __LITTLE_ENDIAN
+            auto seconds = value.duration_value().seconds();
+   -        auto nanos = value.duration_value().nanos();
+   -        hasher.Update(&seconds, sizeof(seconds));
+   +       #elif __BYTE_ORDER == __BIG_ENDIAN
+   +        auto seconds = le64toh(value.duration_value().seconds());
+   +       #endif
+   +       auto nanos = value.duration_value().nanos();
+   +       hasher.Update(&seconds, sizeof(seconds));
+            hasher.Update(kDelimiter, kDelimiterLength);
+           hasher.Update(&nanos, sizeof(nanos));
+          } break;
+   ```
+
 * Run the test suite
    ```bash
    cd /<source_root>/proxy
@@ -464,7 +527,6 @@ Proxy binaries should be built in both `debug` and `release` mode. Once the buil
    //src/envoy/http/authn:authenticator_base_test  
    //src/envoy/http/authn:authn_utils_test 
    //src/envoy/http/authn:http_filter_integration_test
-   //src/istio/mixerclient:referenced_test  
    ```  
    
 ## References:
