@@ -66,7 +66,8 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
 
 #### 2.1)  Download Istio
   ```bash
-  cd /<source_root>/
+  export GOPATH=/<source_root>/
+  cd $GOPATH
   export PATH=$PATH:$GOPATH/bin
   mkdir -p $GOPATH/src/istio.io && cd $GOPATH/src/istio.io
   git clone https://github.com/istio/istio.git
