@@ -67,7 +67,7 @@ _**General Notes:**_
 * Ubuntu 16.04  
 	```
 	sudo apt-get update
-	sudo apt-get install -y git tar openjdk-8-jdk pkg-config zip g++ zlib1g-dev unzip python libtool automake cmake curl wget build-essential realpath ninja-build clang-format-5.0 gcc g++
+	sudo apt-get install -y git tar openjdk-8-jdk pkg-config zip g++ zlib1g-dev unzip python libtool automake cmake curl wget build-essential realpath ninja-build clang-format-5.0 
 	```  
         
     * Build GCC 6.3.0:  
@@ -453,7 +453,7 @@ Proxy binaries should be built in both `debug` and `release` mode. Once the buil
            CC=clang-5.0 CXX=clang++-5.0 bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) --config=clang-asan //...
    ```
 
-* Edit file `/<source_root>/proxy/src/istio/mixerclient/referenced.cc` to fix test //src/istio/mixerclient:referenced_test  
+* Edit file `/<source_root>/proxy/src/istio/mixerclient/referenced.cc` to fix test //src/istio/mixerclient:referenced_test:
    ```diff
    @@ -220,28 +220,53 @@ void Referenced::CalculateSignature(const Attributes &attributes,
             hasher.Update(value.bytes_value());
