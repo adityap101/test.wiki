@@ -1,17 +1,5 @@
 # Building Calico
 
-The instructions specify the steps to build `Calico` version [v2.6.10](http://docs.projectcalico.org/v2.6/releases/) on Linux on IBM Z  for following distributions:
-
-*    RHEL (7.3, 7.4, 7.5)
-*    Ubuntu (16.04, 18.04)
-*    SLES  12 SP3
-
-
-_**General Notes:**_
-* _When following the steps below please use a standard permission user unless otherwise specified._
-
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
-
 ### Prerequisites
   * Go
   -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
