@@ -1,14 +1,5 @@
 # Kubernetes-Cluster
 
-The instructions provided below specify the steps to build Kubernetes version v1.11.5 on Linux on IBM Z for the following distributions _**only for our reference**_:
-* RHEL 7.3
-* SLES 12 SP2
-* Ubuntu 16.04
-
-_**General Notes:**_
-* _When following the steps below please use a super permission user unless otherwise specified._
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
-
 ### Prerequisites:
 * Go (Refer [Go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe)  
 * Docker (For RHEL only)(Refer instructions mentioned [here](https://www.ibm.com/developerworks/linux/linux390/docker.html)) . Please Make sure that your docker version is supported to kubernetes version.
